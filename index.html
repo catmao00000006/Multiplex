@@ -1683,6 +1683,44 @@
   </style>
 </head>
 <body>
+
+<!-- 开屏封面 -->
+<div id="splash-cover" style="
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+">
+  <img src="./og-image.png" alt="项目封面"
+       style="max-width: 80vw; max-height: 80vh; width: auto; height: auto; display: block;" />
+</div>
+
+<script>
+  (function () {
+    var splash = document.getElementById('splash-cover');
+    if (!splash) return;
+
+    function hideSplash() {
+      if (!splash.parentNode || splash.dataset.closing === '1') return;
+      splash.dataset.closing = '1';
+      splash.style.pointerEvents = 'none';
+      splash.style.opacity = '0';
+      setTimeout(function () {
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 360);
+    }
+
+    setTimeout(hideSplash, 500);
+    // 兜底：最迟 2000ms 强制关闭，防止异常卡住
+    setTimeout(hideSplash, 2000);
+  })();
+</script>
+
   <div id="app-shell">
     <!-- 全局轻提示 -->
     <div id="toast" class="toast">提示信息</div>
